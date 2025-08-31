@@ -1,0 +1,91 @@
+:PODCAST_EPISODES:
+  id: str
+  title: str
+  subtitle: str | null
+  description: str
+  episode: int | null
+  season: int | null
+  duration: int
+  timestamp: str [just calculate this from duration? Feels redundant]
+  explicit: bool = False
+  published: datetime
+  enclosure_href: url
+  enclosure_len: int
+  # "_raw" columns are the unedited content from the RSS feed.
+  title_raw: str
+  subtitle_raw: str
+  description_raw: str
+  created_at: datetime = now
+  updated_at: datetime = now
+  # "hash" is a SHA-nn version of the JSON-ified RSS data. Might be a weak signal of whether something upstream has changed.
+  # But...  how are we capturing that diff? Add a `dirty` flag? Add another table w/ before|after|timestamp columns?
+  hash: str
+  # Flag to set if the RSS data is new and unedited or possibly the hashes collide and something changed?
+  _dirty: bool = True
+  # Added async in chunks?
+  transcript_raw: str = "" [AI?]
+  transcript: str = ""
+  # Maybe we want to hide/filter certain episodes
+  hidden: boolean = False
+
+
+:EPISODE_HOSTS:
+  person_id: str
+  episode_id: str
+  order: int = 0
+
+
+:EPISODE_GUESTS:
+  person_id: str
+  episode_id: str
+  order: int = 0
+
+
+:EPISODE_RELATED:
+  related_episode: str
+  episode_id: str
+  order: int = 0
+
+
+:EPISODE_TAGS:
+  # "tags" extracted from cleaned transcript and AI.
+  tag: str [AI?]
+  episode_id: str
+
+
+:EPISODE_LINKS:
+  link: str
+  description: str
+  episode_id: str
+  order: int = 0
+
+
+:PODCAST_BOOKS:
+  episode_id: str
+  book_id: str
+
+
+## Book summary pages could include a link to all known podcast episodes where the book was discussed using the "PODCAST_BOOKS" lookup table (sorted by recency).
+:BOOKS:
+  id: str
+  isbn: str
+  title: str
+  summary: str [AI?]
+  bullets: str [AI?]
+  # Amazon affiliate link? ($$$)
+  # Goodreads link?
+  # Author/book site?
+  link: str
+
+
+:BOOK_AUTHORS:
+  book_id: str
+  person_id: str
+  order: int = 0
+
+
+## Person summary pages could include links to all books and podcast episodes where person was a guest. Probably less useful to list where somebody was a host since it's likely dozens/hundreds of episodes.
+:PEOPLE:
+  id: str
+  name: str
+  bio: str (?)

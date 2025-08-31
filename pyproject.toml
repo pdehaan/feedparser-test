@@ -1,0 +1,14 @@
+[project]
+name = "feedparser-test"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "feedparser>=6.0.11",
+    "markdown-it-py>=4.0.0",
+    "markdownify>=1.2.0",
+    "mdit-py-plugins>=0.5.0",
+    "pydantic>=2.11.7",
+    "python-dateutil>=2.9.0.post0",
+]
